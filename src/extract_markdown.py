@@ -107,3 +107,15 @@ def text_to_textnodes(text: str) -> list[TextNode]:
     nodes = split_nodes_link(nodes)
 
     return nodes
+
+
+def markdown_to_blocks(markdown: str) -> list[str]:
+    blocks = markdown.split("\n\n")
+    formatted_blocks: list[str] = []
+    for block in blocks:
+        stripped_block = block.strip()
+        if stripped_block:
+            print(repr(stripped_block))
+            formatted_blocks.append(stripped_block)
+    print(formatted_blocks)
+    return formatted_blocks

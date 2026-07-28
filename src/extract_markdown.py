@@ -115,7 +115,5 @@ def markdown_to_blocks(markdown: str) -> list[str]:
     for block in blocks:
         stripped_block = block.strip()
         if stripped_block:
-            print(repr(stripped_block))
             formatted_blocks.append(stripped_block)
-    print(formatted_blocks)
     return formatted_blocks

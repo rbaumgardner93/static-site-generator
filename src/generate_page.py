@@ -17,12 +17,31 @@ def generate_page(from_path, template_path, dest_path):
     html_string = markdown_to_html_node(markdown_content).to_html()
     title = extract_title(markdown_content)
 
-    template_with_content = template_content.replace("{{ Title }}", title).replace("{{ Content }}", html_string)
+    template_with_content = template_content.replace("{{ Title }}", title).replace(
+        "{{ Content }}", html_string
+    )
 
     dest_dir = os.path.dirname(dest_path)
     if dest_dir:
         if not os.path.exists(dest_dir):
-            os.makedirs(dest_path, exist_ok=True)
+            os.makedirs(dest_dir, exist_ok=True)
 
     with open(dest_path, "w") as file:
         file.write(template_with_content)
+
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for item in os.listdir(dir_path_content):
+        if os.path.isfile(os.path.join(dir_path_content, item)):
+            html_item = item.replace(".md", ".html")
+            generate_page(
+                os.path.join(dir_path_content, item),
+                template_path,
+                os.path.join(dest_dir_path, html_item),
+            )
+        else:
+            generate_pages_recursive(
+                os.path.join(dir_path_content, item),
+                template_path,
+                os.path.join(dest_dir_path, item),
+            )

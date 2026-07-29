@@ -43,6 +43,10 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
         case TextType.CODE:
             return LeafNode("code", text_node.text)
         case TextType.LINK:
+            if text_node.url is None:
+                raise ValueError("invalid URL")
             return LeafNode("a", text_node.text, {"href": text_node.url})
         case TextType.IMAGE:
-            return LeafNode("img", {"alt": text_node.text, "src": text_node.url})
+            if text_node.url is None:
+                raise ValueError("invalid URL")
+            return LeafNode("img", "", {"alt": text_node.text, "src": text_node.url})

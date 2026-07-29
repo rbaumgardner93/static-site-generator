@@ -1,5 +1,7 @@
 def extract_title(markdown: str) -> str:
-    if markdown.startswith("# "):
-        return markdown.lstrip("# ")
+    lines = markdown.split("\n")
+    for line in lines:
+        if line.startswith("# "):
+            return line[2:]
 
-    raise Exception("Must have at least one header tag")
+    raise ValueError("no title found")

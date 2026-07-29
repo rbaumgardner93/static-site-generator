@@ -2,15 +2,17 @@ from htmlnode import HTMLNode
 
 
 class LeafNode(HTMLNode):
-    def __init__(self, tag, value, props=None):
-        super().__init__(self, tag, value, props)
+    def __init__(
+        self, tag: str | None, value: str, props: dict[str, str] | None = None
+    ) -> None:
+        super().__init__(tag, value, None, props)
 
         self.value = value
         self.tag = tag
         self.props = props
 
     def to_html(self):
-        if not self.value:
+        if self.value is None:
             raise ValueError("leaf nodes must have a value")
 
         if not self.tag:

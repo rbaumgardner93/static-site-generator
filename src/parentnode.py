@@ -1,10 +1,11 @@
 from htmlnode import HTMLNode
-from leafnode import LeafNode
 
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag: str, children: list[LeafNode], props: None | str = None):
-        super().__init__(tag, children, props)
+    def __init__(
+        self, tag: str, children: list[HTMLNode], props: None | dict[str, str] = None
+    ) -> None:
+        super().__init__(tag, None, children, props)
         self.tag = tag
         self.children = children
         self.props = props

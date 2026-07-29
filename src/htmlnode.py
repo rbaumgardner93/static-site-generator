@@ -5,7 +5,7 @@ class HTMLNode:
         value: str | None = None,
         children: list[HTMLNode] | None = None,
         props: dict[str, str] | None = None,
-    ):
+    ) -> None:
         self.tag = tag
         self.value = value
         self.children = children

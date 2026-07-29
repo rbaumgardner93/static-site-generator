@@ -1,10 +1,11 @@
 import os
 import shutil
+import sys
 
 from generate_page import generate_pages_recursive
 
 dir_path_static = "./static"
-dir_path_public = "./public"
+dir_path_docs = "./docs"
 
 
 def copy_recursvive(src_dir_path, dest_dir_path):
@@ -23,14 +24,15 @@ def copy_recursvive(src_dir_path, dest_dir_path):
 
 
 def main():
-    print("Deleting public directory...")
-    if os.path.exists(dir_path_public):
-        shutil.rmtree(dir_path_public)
+    basepath = sys.argv[0] if len(sys.argv) > 0 else "/"
+    print("Deleting docs directory...")
+    if os.path.exists(dir_path_docs):
+        shutil.rmtree(dir_path_docs)
 
-    print("Copying static files to public directory...")
-    copy_recursvive(dir_path_static, dir_path_public)
+    print("Copying static files to docs directory...")
+    copy_recursvive(dir_path_static, dir_path_docs)
 
-    generate_pages_recursive("content", "template.html", "public")
+    generate_pages_recursive(basepath, "content", "template.html", dir_path_docs)
 
 
 main()
